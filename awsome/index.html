@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Awesome Global Venture | Ice Cream Paradise</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <style>
+    /* === BASIC RESET & GLOBAL STYLE === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+      background-color: #fffaf7;
+    }
+
+    /* === NAVBAR === */
+    header {
+      background-color: #f8d3c6;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #d9480f;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #d9480f;
+    }
+
+    /* === SECTION PLACEHOLDERS === */
+    section {
+      padding: 100px 20px;
+      min-height: 100vh;
+    }
+
+    #home {
+      background-color: #ffe9e0;
+    }
+
+    #flavor {
+      background-color: #fff5f0;
+    }
+
+    #location {
+      background-color: #fffaf7;
+    }
+
+    #contact {
+      background-color: #fff5f0;
+    }
+
+    #order {
+      background-color: #ffe9e0;
+ }
+
+ /* === HERO SECTION === */
+#home {
+  position: relative; /* Important for the overlay to stay inside this section */
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: background-image 1s ease-in-out;
+  overflow: hidden;
+}
+
+/* Dark overlay for better text visibility */
+#home::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 1; /* stays below content */
+}
+
+/* Make sure hero content stays on top */
+.hero-container {
+  position: relative;
+  z-index: 2; /* higher than overlay */
+  color: #fff;
+}
+.hero-container {
+  max-width: 600px;
+  padding: 2rem;
+}
+
+.hero-container h1 {
+  font-size: 2rem;
+  color: #d9480f;
+  margin-bottom: 1rem;
+}
+
+.hero-container h1 span {
+  color: #8b0000;
+}
+
+.hero-container p {
+  font-size: 1.1rem;
+  color: #444;
+  margin-bottom: 2rem;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn.explore {
+  background-color: #d9480f;
+  color: #fff;
+}
+
+.btn.order {
+  background-color: #fff;
+  color: #d9480f;
+  border: 2px solid #d9480f;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* === RESPONSIVE HERO === */
+@media (max-width: 600px) {
+  .hero-container h1 {
+    font-size: 1.6rem;
+  }
+
+  .hero-container p {
+    font-size: 1rem;
+  }
+}
+
+/* === FLAVOR SECTION === */
+#flavor {
+  text-align: center;
+}
+
+#flavor h2 {
+  font-size: 2rem;
+  color: #d9480f;
+  margin-bottom: 0.5rem;
+}
+
+.sub-text {
+  color: #555;
+  margin-bottom: 2rem;
+}
+
+.flavor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  padding: 0 1rem;
+}
+
+.flavor-card {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  padding: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.flavor-card:hover {
+  transform: scale(1.03);
+}
+
+.flavor-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.flavor-card h3 {
+  color: #8b0000;
+  margin-bottom: 0.5rem;
+}
+
+.flavor-card p {
+  color: #555;
+  font-size: 0.95rem;
+}
+
+/* === ORDER SECTION === */
+#order {
+  text-align: center;
+}
+
+#order h2 {
+  font-size: 2rem;
+  color: #d9480f;
+  margin-bottom: 0.5rem;
+}
+
+.order-form {
+  max-width: 600px;
+  margin: 2rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0 1rem;
+}
+
+.order-form input,
+.order-form select {
+  width: 100%;
+  padding: 0.8rem;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  font-family: 'Poppins', sans-serif;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.order-form input:focus,
+.order-form select:focus {
+  border-color: #d9480f;
+}
+
+.delivery-options {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.order-btn {
+  background-color: #d9480f;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+.order-btn:hover {
+  background-color: #8b0000;
+}
+
+/* === CONTACT SECTION === */
+#contact {
+  text-align: center;
+}
+
+#contact h2 {
+  font-size: 2rem;
+  color: #d9480f;
+  margin-bottom: 0.5rem;
+}
+
+.contact-form {
+  max-width: 600px;
+  margin: 2rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0 1rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.8rem;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  font-family: 'Poppins', sans-serif;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #d9480f;
+}
+
+.send-btn {
+  background-color: #d9480f;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+.send-btn:hover {
+  background-color: #8b0000;
+}
+
+/* === FOOTER SECTION === */
+footer {
+  background-color: #f8d3c6;
+  text-align: center;
+  padding: 1.5rem 1rem;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.social-links {
+  margin-top: 0.8rem;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.social-links a {
+  color: #d9480f;
+  font-size: 1.5rem;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.social-links a:hover {
+  color: #8b0000;
+  transform: scale(1.2);
+}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">AWESOME GLOBAL VENTURE 🍦</div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#flavor">Flavors</a></li>
+        <li><a href="#location">Location</a></li>
+        <li><a href="#order">Order</a></li>
+        <li><a href="#contact">Contact</a></li>
+        
+      </ul>
+    </nav>
+  </header>
+
+  <section id="home">
+  <div class="hero-container">
+    <h1>Welcome to <span>Awesome Global Venture</span></h1>
+    <p>Your world of delightful ice creams — creamy, fresh, and unforgettable.</p>
+    <div class="hero-buttons">
+      <a href="#flavor" class="btn explore">🍨 Explore Flavors</a>
+      <a href="#order" class="btn order">🛒 Order Now</a>
+    </div>
+  </div>
+</section>
+
+  <section id="flavor">
+  <h2>Our Delicious Flavors</h2>
+  <p class="sub-text">Every scoop is made with love and the finest ingredients.</p>
+
+  <div class="flavor-grid">
+    <div class="flavor-card">
+      <img src="https://i.imgur.com/4YQZcJv.jpg" alt="Vanilla Ice Cream">
+      <h3>Classic Vanilla</h3>
+      <p>Rich, creamy, and timeless — our all-time favorite!</p>
+    </div>
+
+    <div class="flavor-card">
+      <img src="https://i.imgur.com/Tj6B6bD.jpg" alt="Chocolate Ice Cream">
+      <h3>Chocolate Fudge</h3>
+      <p>Deep cocoa goodness with a smooth melt-in-your-mouth finish.</p>
+    </div>
+
+    <div class="flavor-card">
+      <img src="https://i.imgur.com/YwFqFXv.jpg" alt="Strawberry Ice Cream">
+      <h3>Strawberry Bliss</h3>
+      <p>Fresh strawberries meet creamy perfection.</p>
+    </div>
+
+    <div class="flavor-card">
+      <img src="https://i.imgur.com/ZMbD6fi.jpg" alt="Mint Ice Cream">
+      <h3>Minty Magic</h3>
+      <p>Cool, refreshing, and oh-so-smooth — a mint lover’s dream.</p>
+    </div>
+
+    <div class="flavor-card">
+      <img src="https://i.imgur.com/Tj6B6bD.jpg" alt="Chocolate Ice Cream">
+      <h3>Chocolate Fudge</h3>
+      <p>Deep cocoa goodness with a smooth melt-in-your-mouth finish.</p>
+    </div>
+
+    <div class="flavor-card">
+      <img src="https://i.imgur.com/YwFqFXv.jpg" alt="Strawberry Ice Cream">
+      <h3>Strawberry Bliss</h3>
+      <p>Fresh strawberries meet creamy perfection.</p>
+    </div>
+
+    <div class="flavor-card">
+      <img src="https://i.imgur.com/ZMbD6fi.jpg" alt="Mint Ice Cream">
+      <h3>Minty Magic</h3>
+      <p>Cool, refreshing, and oh-so-smooth — a mint lover’s dream.</p>
+    </div>
+
+    <div class="flavor-card">
+      <img src="https://i.imgur.com/Tj6B6bD.jpg" alt="Chocolate Ice Cream">
+      <h3>Chocolate Fudge</h3>
+      <p>Deep cocoa goodness with a smooth melt-in-your-mouth finish.</p>
+    </div>
+
+    <div class="flavor-card">
+      <img src="https://i.imgur.com/YwFqFXv.jpg" alt="Strawberry Ice Cream">
+      <h3>Strawberry Bliss</h3>
+      <p>Fresh strawberries meet creamy perfection.</p>
+    </div>
+
+    <div class="flavor-card">
+      <img src="https://i.imgur.com/ZMbD6fi.jpg" alt="Mint Ice Cream">
+      <h3>Minty Magic</h3>
+      <p>Cool, refreshing, and oh-so-smooth — a mint lover’s dream.</p>
+    </div>
+  </div>
+</section>
+
+  <section id="location">
+  <h2>Find Us Here</h2>
+  <p class="sub-text">Visit our main outlet — your next scoop is closer than you think!</p>
+
+  <div class="map-container">
+    <!-- You can replace this iframe URL with your real business location -->
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.697983554308!2d3.3792063749581284!3d6.524379623086896!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103bf516cf25c3d5%3A0x4e499b82efb4a3c!2sLagos%20Island%2C%20Nigeria!5e0!3m2!1sen!2sng!4v1696609970845!5m2!1sen!2sng"
+      width="100%"
+      height="400"
+      style="border:0;"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+
+  <div class="address">
+    <h3>Awesome Global Venture</h3>
+    <p>123 Cream Street, Lagos Island, Nigeria</p>
+    <p><strong>Open Hours:</strong> Mon–Sat, 9 AM – 8 PM</p>
+  </div>
+</section>
+
+<section id="order">
+  <h2>Place Your Order</h2>
+  <p class="sub-text">Craving something sweet? Order your favorite ice cream flavor now!</p>
+
+  <form class="order-form" onsubmit="event.preventDefault(); alert('Order placed successfully! 🍦');">
+    <div class="form-group">
+      <input type="text" name="customer-name" placeholder="Your Full Name" required />
+    </div>
+
+    <div class="form-group">
+      <input type="email" name="customer-email" placeholder="Your Email" required />
+    </div>
+
+    <div class="form-group">
+      <input type="tel" name="customer-phone" placeholder="Your Phone Number" required />
+    </div>
+
+    <div class="form-group">
+      <label for="flavor-select">Choose Flavor:</label>
+      <select id="flavor-select" name="flavor" required>
+        <option value="">-- Select a flavor --</option>
+        <option value="vanilla">Classic Vanilla</option>
+        <option value="chocolate">Chocolate Fudge</option>
+        <option value="strawberry">Strawberry Bliss</option>
+        <option value="mint">Minty Magic</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <input type="number" name="quantity" min="1" max="20" placeholder="Quantity (scoops)" required />
+    </div>
+
+    <div class="form-group">
+      <label>Delivery Option:</label>
+      <div class="delivery-options">
+        <label><input type="radio" name="delivery" value="pickup" required /> Pickup</label>
+        <label><input type="radio" name="delivery" value="home" required /> Home Delivery</label>
+      </div>
+    </div>
+
+    <button type="submit" class="btn order-btn">Place Order</button>
+  </form>
+</section>
+
+<section id="contact">
+  <h2>Get In Touch</h2>
+  <p class="sub-text">We’d love to hear from you! Send us your questions, feedback, or flavor ideas.</p>
+
+  <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent!');">
+    <div class="form-group">
+      <input type="text" id="name" name="name" placeholder="Your Name" required />
+    </div>
+
+    <div class="form-group">
+      <input type="email" id="email" name="email" placeholder="Your Email" required />
+    </div>
+
+    <div class="form-group">
+      <textarea id="message" name="message" rows="5" placeholder="Your Message" required></textarea>
+    </div>
+
+    <button type="submit" class="btn send-btn">Send Message</button>
+  </form>
+</section>
+
+<!-- === FOOTER SECTION === -->
+<footer>
+  <p>© 2025 Awesome Global Venture. All rights reserved.</p>
+
+  <div class="social-links">
+    <a href="https://wa.me/2348012345678" target="_blank" title="WhatsApp">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+    <a href="tel:+2348012345678" title="Call Us">
+      <i class="fas fa-phone"></i>
+    </a>
+    <a href="https://t.me/awesomeglobalventure" target="_blank" title="Telegram">
+      <i class="fab fa-telegram-plane"></i>
+    </a>
+    <a href="https://instagram.com/awesomeglobalventure" target="_blank" title="Instagram">
+      <i class="fab fa-instagram"></i>
+    </a>
+  </div>
+</footer>
+
+<script>
+    const homeSection = document.getElementById("home");
+
+    const images = [
+      "pic/1st.jpeg", // Vanilla
+      "pic/2nd.webp", // Chocolate
+      "pic/3rd.webp", // Strawberry
+    ];
+
+    let index = 0;
+
+    function changeBackground() {
+      homeSection.style.backgroundImage = `url(${images[index]})`;
+      index = (index + 1) % images.length;
+    }
+
+    changeBackground(); // Initial load
+    setInterval(changeBackground, 4000); // Change every 4 seconds
+  </script>
+
+
+  
+
+
+
+</body>
+</html>
